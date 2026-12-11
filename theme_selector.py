@@ -4,6 +4,7 @@ Simple Theme Selector for Tellectus
 Quick theme selection and management
 """
 
+from themes_i18n import tr
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, 
                                QPushButton, QListWidget, QListWidgetItem,
                                QGroupBox, QMessageBox, QDialog, QDialogButtonBox,
@@ -38,21 +39,21 @@ class ThemeSelector(QDialog):
         # Header
         header_layout = QHBoxLayout()
 
-        title = QLabel("Theme Selector")
+        title = QLabel(tr("Theme Selector"))
         title.setFont(QFont("Arial", 14, QFont.Bold))
         header_layout.addWidget(title)
 
         header_layout.addStretch()
 
         # Advanced editor button
-        editor_btn = QPushButton(QIcon("icons/themes.svg"), "Advanced Editor")
+        editor_btn = QPushButton(QIcon("icons/themes.svg"), tr("Advanced Editor"))
         editor_btn.clicked.connect(self.open_advanced_editor)
         header_layout.addWidget(editor_btn)
 
         layout.addLayout(header_layout)
 
         # Current theme info
-        current_group = QGroupBox("Current Theme")
+        current_group = QGroupBox(tr("Current Theme"))
         current_layout = QVBoxLayout(current_group)
 
         self.current_theme_label = QLabel("Loading...")
@@ -62,7 +63,7 @@ class ThemeSelector(QDialog):
         layout.addWidget(current_group)
 
         # Available themes
-        themes_group = QGroupBox("Available Themes")
+        themes_group = QGroupBox(tr("Available Themes"))
         themes_layout = QVBoxLayout(themes_group)
 
         self.themes_list = QListWidget()
@@ -73,11 +74,11 @@ class ThemeSelector(QDialog):
         # Theme actions
         actions_layout = QHBoxLayout()
 
-        self.apply_btn = QPushButton("Apply Theme")
+        self.apply_btn = QPushButton(tr("Apply Theme"))
         self.apply_btn.clicked.connect(self.apply_selected_theme)
         actions_layout.addWidget(self.apply_btn)
 
-        self.preview_btn = QPushButton("Preview")
+        self.preview_btn = QPushButton(tr("Preview"))
         self.preview_btn.clicked.connect(self.preview_theme)
         actions_layout.addWidget(self.preview_btn)
 
@@ -87,7 +88,7 @@ class ThemeSelector(QDialog):
         layout.addWidget(themes_group)
 
         # Theme info
-        info_group = QGroupBox("Theme Information")
+        info_group = QGroupBox(tr("Theme Information"))
         info_layout = QVBoxLayout(info_group)
 
         self.theme_info = QLabel("Select a theme to view information")
@@ -100,11 +101,11 @@ class ThemeSelector(QDialog):
         # Import/Export buttons
         import_export_layout = QHBoxLayout()
 
-        import_btn = QPushButton(QIcon("icons/download.svg"), "Import Theme")
+        import_btn = QPushButton(QIcon("icons/download.svg"), tr("Import Theme"))
         import_btn.clicked.connect(self.import_theme)
         import_export_layout.addWidget(import_btn)
 
-        export_btn = QPushButton(QIcon("icons/upload.svg"), "Export Theme")
+        export_btn = QPushButton(QIcon("icons/upload.svg"), tr("Export Theme"))
         export_btn.clicked.connect(self.export_theme)
         import_export_layout.addWidget(export_btn)
 
@@ -173,11 +174,11 @@ class ThemeSelector(QDialog):
             return
         theme_id = current_item.data(Qt.UserRole)
         if theme_manager.set_theme(theme_id):
-            QMessageBox.information(self, "Success", f"Theme '{theme_id}' applied successfully")
+            QMessageBox.information(self, tr("Success"), tr("Theme '{theme_id}' applied successfully", theme_id=theme_id))
             self.theme_selected.emit(theme_id)
             self.accept()
         else:
-            QMessageBox.warning(self, "Error", f"Could not apply theme '{theme_id}'")
+            QMessageBox.warning(self, tr("Error"), tr("Could not apply theme '{theme_id}'", theme_id=theme_id))
     def preview_theme(self):
         """Preview selected theme"""
         current_item = self.themes_list.currentItem()
@@ -187,51 +188,51 @@ class ThemeSelector(QDialog):
 
         # Apply theme temporarily
         if theme_manager.set_theme(theme_id):
-            QMessageBox.information(self, "Preview", f"Previewing theme '{theme_id}'. Click 'Apply Theme' to make it permanent.")
+            QMessageBox.information(self, tr("Preview"), tr("Previewing theme '{theme_id}'. Click 'Apply Theme' to make it permanent.", theme_id=theme_id))
         else:
-            QMessageBox.warning(self, "Error", f"Could not preview theme '{theme_id}'")
+            QMessageBox.warning(self, tr("Error"), tr("Could not preview theme '{theme_id}'", theme_id=theme_id))
     def open_advanced_editor(self):
         """Open advanced theme editor"""
         try:
             editor = open_theme_editor(self)
             editor.theme_applied.connect(self.on_theme_applied)
         except Exception as e:
-            QMessageBox.warning(self, "Error", f"Could not open theme editor: {e}")
+            QMessageBox.warning(self, tr("Error"), tr("Could not open theme editor: {e}", e=e))
     def on_theme_applied(self, theme_id: str):
         """Handle theme applied from editor"""
         self.load_themes()
-        QMessageBox.information(self, "Success", f"Theme '{theme_id}' applied successfully")
+        QMessageBox.information(self, tr("Success"), tr("Theme '{theme_id}' applied successfully", theme_id=theme_id))
         self.theme_selected.emit(theme_id)
     def import_theme(self):
         """Import theme from file"""
         from PySide6.QtWidgets import QFileDialog
 
         filename, _ = QFileDialog.getOpenFileName(
-            self, "Import Theme", "", "JSON Files (*.json)"
+            self, tr("Import Theme"), "", tr("JSON Files (*.json)")
         )
 
         if filename:
             if theme_manager.import_theme(filename):
-                QMessageBox.information(self, "Success", "Theme imported successfully")
+                QMessageBox.information(self, tr("Success"), tr("Theme imported successfully"))
                 self.load_themes()
             else:
-                QMessageBox.warning(self, "Error", "Could not import theme")
+                QMessageBox.warning(self, tr("Error"), tr("Could not import theme"))
     def export_theme(self):
         """Export selected theme"""
         current_item = self.themes_list.currentItem()
         if not current_item:
-            QMessageBox.warning(self, "Error", "Please select a theme to export")
+            QMessageBox.warning(self, tr("Error"), "Please select a theme to export")
             return
         theme_id = current_item.data(Qt.UserRole)
         filename, _ = QFileDialog.getSaveFileName(
-            self, "Export Theme", f"{theme_id}.json", "JSON Files (*.json)"
+            self, tr("Export Theme"), f"{theme_id}.json", tr("JSON Files (*.json)")
         )
 
         if filename:
             if theme_manager.export_theme(theme_id, filename):
-                QMessageBox.information(self, "Success", f"Theme exported to {filename}")
+                QMessageBox.information(self, tr("Success"), tr("Theme exported to {filename}", filename=filename))
             else:
-                QMessageBox.warning(self, "Error", "Could not export theme")
+                QMessageBox.warning(self, tr("Error"), tr("Could not export theme"))
     def on_theme_changed(self, theme_id: str):
         """Handle theme changes from manager"""
         self.load_themes()

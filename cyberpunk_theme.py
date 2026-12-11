@@ -4,6 +4,7 @@ Plugin de Tema Cyberpunk - Ejemplo de plugin personalizado
 Demuestra cómo crear temas personalizados con efectos especiales
 """
 
+from themes_i18n import tr
 def register_theme_plugin():
     """
     Función requerida para registrar el plugin
@@ -15,7 +16,7 @@ def register_theme_plugin():
     return {
         "name": "Cyberpunk Theme Plugin",
         "version": "1.0.0",
-        "description": "Tema futurista con efectos cyberpunk",
+        "description": tr("Tema futurista con efectos cyberpunk"),
         "author": "Tellectus Team",
         "themes": {
             "cyberpunk": create_cyberpunk_theme(),
@@ -30,7 +31,7 @@ def create_cyberpunk_theme():
 
     return {
         "name": "Cyberpunk 2077",
-        "description": "Tema futurista inspirado en Cyberpunk 2077",
+        "description": tr("Tema futurista inspirado en Cyberpunk 2077"),
         "version": "1.0.0",
         "colors": {
             "primary": "#00ff9f",
@@ -46,7 +47,7 @@ def create_cyberpunk_theme():
             "selected": "#ff008033"
         },
         "fonts": {
-            "family": "Consolas, 'Courier New', monospace",
+            "family": tr("Consolas, 'Courier New', monospace"),
             "size_small": "9pt",
             "size_normal": "10pt",
             "size_large": "12pt",
@@ -75,7 +76,7 @@ def create_cyberpunk_blue_theme():
 
     theme = create_cyberpunk_theme()
     theme["name"] = "Cyberpunk Blue"
-    theme["description"] = "Variante azul del tema cyberpunk"
+    theme["description"] = tr("Variante azul del tema cyberpunk")
     theme["colors"]["primary"] = "#00d4ff"
     theme["colors"]["accent"] = "#0080ff"
     theme["colors"]["secondary"] = "#0040ff"
@@ -86,7 +87,7 @@ def create_matrix_theme():
 
     return {
         "name": "Matrix",
-        "description": "Tema inspirado en la película Matrix",
+        "description": tr("Tema inspirado en la película Matrix"),
         "version": "1.0.0", 
         "colors": {
             "primary": "#00ff00",
@@ -102,7 +103,7 @@ def create_matrix_theme():
             "selected": "#00ff0033"
         },
         "fonts": {
-            "family": "Consolas, 'Courier New', monospace",
+            "family": tr("Consolas, 'Courier New', monospace"),
             "size_small": "9pt",
             "size_normal": "10pt", 
             "size_large": "12pt",
@@ -142,17 +143,7 @@ def cyberpunk_processor(theme_data: dict) -> str:
 
     # Efectos de brillo/glow
     if effects.get("glow"):
-        css += f"""
-        /* Efectos de brillo cyberpunk */
-        QPushButton:hover {{
-        }}
-
-        QLineEdit:focus {{
-        }}
-
-        QTabBar::tab:selected {{
-        }}
-        """
+        css += tr("\n        /* Efectos de brillo cyberpunk */\n        QPushButton:hover {\n        }\n\n        QLineEdit:focus {\n        }\n\n        QTabBar::tab:selected {\n        }\n        ")
     # Efectos neón
     if effects.get("neon"):
         css += f"""

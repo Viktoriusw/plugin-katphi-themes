@@ -4,6 +4,12 @@ Advanced Theme System Plugin for Katphi Browser
 Integrates with the consolidated ThemeEngine in /ui/core/theme_engine.py
 """
 
+try:
+    from themes_i18n import tr
+except ImportError:  # carpeta del plugin aún fuera de sys.path
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from themes_i18n import tr
 import sys
 from pathlib import Path
 
@@ -45,7 +51,7 @@ class ThemePlugin(PluginBase):
             name="Custom Themes",
             version="2.0.1",
             author="Katphi Team",
-            description="Gestión avanzada de temas con editor visual, selector intuitivo y soporte para temas personalizados. Integrado con el sistema de temas consolidado del navegador.",
+            description=tr("Gestión avanzada de temas con editor visual, selector intuitivo y soporte para temas personalizados. Integrado con el sistema de temas consolidado del navegador."),
             min_browser_version="1.0.0",
             max_browser_version="999.0.0",
             dependencies=[],
@@ -122,11 +128,18 @@ class ThemePlugin(PluginBase):
         """Create simple fallback widgets when UI components can't be loaded"""
         self.theme_selector_widget = QWidget()
         layout = QVBoxLayout(self.theme_selector_widget)
-        layout.addWidget(QLabel("Theme Selector UI not available"))
+        layout.addWidget(QLabel(tr("Theme Selector UI not available")))
 
         self.theme_editor_widget = QWidget()
         layout = QVBoxLayout(self.theme_editor_widget)
-        layout.addWidget(QLabel("Theme Editor UI not available"))
+        layout.addWidget(QLabel(tr("Theme Editor UI not available")))
+    def get_assistant_tools(self):
+        """Modo oscuro/claro y alto contraste por voz (ver themes_assistant.py)."""
+        if self.theme_engine is None:
+            return []
+        from themes_assistant import ThemeTools
+        return [ThemeTools(self).spec()]
+
     def get_settings_widget(self):
         """Return the theme selector widget as settings"""
         return self.theme_selector_widget if self.theme_selector_widget else None
@@ -143,7 +156,7 @@ class ThemePlugin(PluginBase):
         # Quick theme toggle action (light/dark)
         if self.theme_engine:
             toggle_action = QAction(QIcon("icons/themes.svg"), "", self.browser)
-            toggle_action.setToolTip("Toggle Light/Dark Theme")
+            toggle_action.setToolTip(tr("Toggle Light/Dark Theme"))
             toggle_action.triggered.connect(self._quick_toggle_theme)
             actions.append(toggle_action)
         return actions
@@ -235,9 +248,9 @@ def open_theme_selector(parent=None):
         return _plugin_instance.theme_selector_widget
     QMessageBox.information(
         parent,
-        "Plugin Not Available",
-        "Advanced Theme System plugin is not installed or not active.\n"
-        "Please enable the plugin from the Plugins panel.",
+        tr("Plugin Not Available"),
+        tr("Advanced Theme System plugin is not installed or not active.\n"
+        "Please enable the plugin from the Plugins panel."),
     )
     return None
 
@@ -254,9 +267,9 @@ def open_theme_editor(parent=None):
         return _plugin_instance.theme_editor_widget
     QMessageBox.information(
         parent,
-        "Plugin Not Available",
-        "Advanced Theme System plugin is not installed or not active.\n"
-        "Please enable the plugin from the Plugins panel.",
+        tr("Plugin Not Available"),
+        tr("Advanced Theme System plugin is not installed or not active.\n"
+        "Please enable the plugin from the Plugins panel."),
     )
     return None
 

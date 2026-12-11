@@ -4,6 +4,7 @@ Professional Theme Editor for Tellectus
 Advanced theme customization with real-time preview
 """
 
+from themes_i18n import tr
 from PySide6.QtWidgets import (QWidget, QVBoxLayout, QHBoxLayout, QLabel, 
                                QPushButton, QTabWidget, QGroupBox, QFormLayout,
                                QLineEdit, QSpinBox, QComboBox, QColorDialog,
@@ -90,7 +91,7 @@ class ThemeEditor(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Theme Editor - Tellectus")
+        self.setWindowTitle(tr("Theme Editor - Tellectus"))
         self.setMinimumSize(1000, 700)
         self.current_theme_data = {}
         self.preview_timer = QTimer()
@@ -109,26 +110,26 @@ class ThemeEditor(QWidget):
         # Header
         header_layout = QHBoxLayout()
 
-        title = QLabel("Theme Editor")
+        title = QLabel(tr("Theme Editor"))
         title.setFont(QFont("Arial", 16, QFont.Bold))
         header_layout.addWidget(title)
 
         header_layout.addStretch()
 
         # Action buttons
-        self.save_btn = QPushButton(QIcon("icons/ide_save.svg"), "Save Theme")
+        self.save_btn = QPushButton(QIcon("icons/ide_save.svg"), tr("Save Theme"))
         self.save_btn.clicked.connect(self.save_theme)
         header_layout.addWidget(self.save_btn)
 
-        self.apply_btn = QPushButton(QIcon("icons/themes.svg"), "Apply Theme")
+        self.apply_btn = QPushButton(QIcon("icons/themes.svg"), tr("Apply Theme"))
         self.apply_btn.clicked.connect(self.apply_theme)
         header_layout.addWidget(self.apply_btn)
 
-        self.export_btn = QPushButton(QIcon("icons/upload.svg"), "Export")
+        self.export_btn = QPushButton(QIcon("icons/upload.svg"), tr("Export"))
         self.export_btn.clicked.connect(self.export_theme)
         header_layout.addWidget(self.export_btn)
 
-        self.import_btn = QPushButton(QIcon("icons/download.svg"), "Import")
+        self.import_btn = QPushButton(QIcon("icons/download.svg"), tr("Import"))
         self.import_btn.clicked.connect(self.import_theme)
         header_layout.addWidget(self.import_btn)
 
@@ -177,7 +178,7 @@ class ThemeEditor(QWidget):
         layout = QVBoxLayout(widget)
 
         # Basic info group
-        info_group = QGroupBox("Theme Information")
+        info_group = QGroupBox(tr("Theme Information"))
         info_layout = QFormLayout(info_group)
 
         self.name_input = QLineEdit()
@@ -199,7 +200,7 @@ class ThemeEditor(QWidget):
         layout.addWidget(info_group)
 
         # Theme selector
-        theme_group = QGroupBox("Base Theme")
+        theme_group = QGroupBox(tr("Base Theme"))
         theme_layout = QVBoxLayout(theme_group)
 
         self.base_theme_combo = QComboBox()
@@ -207,7 +208,7 @@ class ThemeEditor(QWidget):
         self.base_theme_combo.currentTextChanged.connect(self.load_base_theme)
         theme_layout.addWidget(self.base_theme_combo)
 
-        load_base_btn = QPushButton("Load Base Theme")
+        load_base_btn = QPushButton(tr("Load Base Theme"))
         load_base_btn.clicked.connect(self.load_base_theme)
         theme_layout.addWidget(load_base_btn)
 
@@ -215,7 +216,7 @@ class ThemeEditor(QWidget):
 
         layout.addStretch()
 
-        self.tab_widget.addTab(widget, "Basic Info")
+        self.tab_widget.addTab(widget, tr("Basic Info"))
     def create_colors_tab(self):
         """Create colors customization tab"""
         widget = QWidget()
@@ -266,19 +267,19 @@ class ThemeEditor(QWidget):
         scroll.setWidgetResizable(True)
         layout.addWidget(scroll)
 
-        self.tab_widget.addTab(widget, "Colors")
+        self.tab_widget.addTab(widget, tr("Colors"))
     def create_fonts_tab(self):
         """Create fonts customization tab"""
         widget = QWidget()
         layout = QVBoxLayout(widget)
 
         # Font settings group
-        font_group = QGroupBox("Font Settings")
+        font_group = QGroupBox(tr("Font Settings"))
         font_layout = QFormLayout(font_group)
 
         self.font_family_input = QLineEdit("Segoe UI, Arial, sans-serif")
         self.font_family_input.textChanged.connect(self.on_font_changed)
-        font_layout.addRow("Font Family:", self.font_family_input)
+        font_layout.addRow(tr("Font Family:"), self.font_family_input)
 
         # Font sizes
         self.font_size_small = QSpinBox()
@@ -286,59 +287,59 @@ class ThemeEditor(QWidget):
         self.font_size_small.setValue(9)
         self.font_size_small.setSuffix("pt")
         self.font_size_small.valueChanged.connect(self.on_font_changed)
-        font_layout.addRow("Small Size:", self.font_size_small)
+        font_layout.addRow(tr("Small Size:"), self.font_size_small)
 
         self.font_size_normal = QSpinBox()
         self.font_size_normal.setRange(6, 20)
         self.font_size_normal.setValue(10)
         self.font_size_normal.setSuffix("pt")
         self.font_size_normal.valueChanged.connect(self.on_font_changed)
-        font_layout.addRow("Normal Size:", self.font_size_normal)
+        font_layout.addRow(tr("Normal Size:"), self.font_size_normal)
 
         self.font_size_large = QSpinBox()
         self.font_size_large.setRange(6, 20)
         self.font_size_large.setValue(12)
         self.font_size_large.setSuffix("pt")
         self.font_size_large.valueChanged.connect(self.on_font_changed)
-        font_layout.addRow("Large Size:", self.font_size_large)
+        font_layout.addRow(tr("Large Size:"), self.font_size_large)
 
         self.font_size_title = QSpinBox()
         self.font_size_title.setRange(6, 24)
         self.font_size_title.setValue(14)
         self.font_size_title.setSuffix("pt")
         self.font_size_title.valueChanged.connect(self.on_font_changed)
-        font_layout.addRow("Title Size:", self.font_size_title)
+        font_layout.addRow(tr("Title Size:"), self.font_size_title)
 
         layout.addWidget(font_group)
 
         # Font weights
-        weight_group = QGroupBox("Font Weights")
+        weight_group = QGroupBox(tr("Font Weights"))
         weight_layout = QFormLayout(weight_group)
 
         self.font_weight_normal = QComboBox()
         self.font_weight_normal.addItems(["normal", "bold", "100", "200", "300", "400", "500", "600", "700", "800", "900"])
         self.font_weight_normal.setCurrentText("normal")
         self.font_weight_normal.currentTextChanged.connect(self.on_font_changed)
-        weight_layout.addRow("Normal Weight:", self.font_weight_normal)
+        weight_layout.addRow(tr("Normal Weight:"), self.font_weight_normal)
 
         self.font_weight_bold = QComboBox()
         self.font_weight_bold.addItems(["normal", "bold", "100", "200", "300", "400", "500", "600", "700", "800", "900"])
         self.font_weight_bold.setCurrentText("bold")
         self.font_weight_bold.currentTextChanged.connect(self.on_font_changed)
-        weight_layout.addRow("Bold Weight:", self.font_weight_bold)
+        weight_layout.addRow(tr("Bold Weight:"), self.font_weight_bold)
 
         layout.addWidget(weight_group)
 
         layout.addStretch()
 
-        self.tab_widget.addTab(widget, "Fonts")
+        self.tab_widget.addTab(widget, tr("Fonts"))
     def create_spacing_tab(self):
         """Create spacing customization tab"""
         widget = QWidget()
         layout = QVBoxLayout(widget)
 
         # Spacing group
-        spacing_group = QGroupBox("Spacing Settings")
+        spacing_group = QGroupBox(tr("Spacing Settings"))
         spacing_layout = QFormLayout(spacing_group)
 
         self.spacing_xs = QSpinBox()
@@ -346,7 +347,7 @@ class ThemeEditor(QWidget):
         self.spacing_xs.setValue(2)
         self.spacing_xs.setSuffix("px")
         self.spacing_xs.valueChanged.connect(self.on_spacing_changed)
-        spacing_layout.addRow("Extra Small:", self.spacing_xs)
+        spacing_layout.addRow(tr("Extra Small:"), self.spacing_xs)
 
         self.spacing_sm = QSpinBox()
         self.spacing_sm.setRange(0, 20)
@@ -374,12 +375,12 @@ class ThemeEditor(QWidget):
         self.spacing_xl.setValue(16)
         self.spacing_xl.setSuffix("px")
         self.spacing_xl.valueChanged.connect(self.on_spacing_changed)
-        spacing_layout.addRow("Extra Large:", self.spacing_xl)
+        spacing_layout.addRow(tr("Extra Large:"), self.spacing_xl)
 
         layout.addWidget(spacing_group)
 
         # Border settings
-        border_group = QGroupBox("Border Settings")
+        border_group = QGroupBox(tr("Border Settings"))
         border_layout = QFormLayout(border_group)
 
         self.border_radius = QSpinBox()
@@ -387,36 +388,36 @@ class ThemeEditor(QWidget):
         self.border_radius.setValue(4)
         self.border_radius.setSuffix("px")
         self.border_radius.valueChanged.connect(self.on_border_changed)
-        border_layout.addRow("Border Radius:", self.border_radius)
+        border_layout.addRow(tr("Border Radius:"), self.border_radius)
 
         self.border_width = QSpinBox()
         self.border_width.setRange(0, 5)
         self.border_width.setValue(1)
         self.border_width.setSuffix("px")
         self.border_width.valueChanged.connect(self.on_border_changed)
-        border_layout.addRow("Border Width:", self.border_width)
+        border_layout.addRow(tr("Border Width:"), self.border_width)
 
         self.border_style = QComboBox()
         self.border_style.addItems(["solid", "dashed", "dotted", "none"])
         self.border_style.setCurrentText("solid")
         self.border_style.currentTextChanged.connect(self.on_border_changed)
-        border_layout.addRow("Border Style:", self.border_style)
+        border_layout.addRow(tr("Border Style:"), self.border_style)
 
         layout.addWidget(border_group)
 
         layout.addStretch()
 
-        self.tab_widget.addTab(widget, "Spacing")
+        self.tab_widget.addTab(widget, tr("Spacing"))
     def create_effects_tab(self):
         """Create effects customization tab"""
         widget = QWidget()
         layout = QVBoxLayout(widget)
 
         # Shadow settings
-        shadow_group = QGroupBox("Shadow Effects")
+        shadow_group = QGroupBox(tr("Shadow Effects"))
         shadow_layout = QFormLayout(shadow_group)
 
-        self.shadow_enabled = QCheckBox("Enable Shadows")
+        self.shadow_enabled = QCheckBox(tr("Enable Shadows"))
         self.shadow_enabled.toggled.connect(self.on_shadow_changed)
         shadow_layout.addRow(self.shadow_enabled)
 
@@ -436,27 +437,27 @@ class ThemeEditor(QWidget):
         self.shadow_offset_x.setValue(0)
         self.shadow_offset_x.setSuffix("px")
         self.shadow_offset_x.valueChanged.connect(self.on_shadow_changed)
-        shadow_layout.addRow("Offset X:", self.shadow_offset_x)
+        shadow_layout.addRow(tr("Offset X:"), self.shadow_offset_x)
 
         self.shadow_offset_y = QSpinBox()
         self.shadow_offset_y.setRange(-20, 20)
         self.shadow_offset_y.setValue(2)
         self.shadow_offset_y.setSuffix("px")
         self.shadow_offset_y.valueChanged.connect(self.on_shadow_changed)
-        shadow_layout.addRow("Offset Y:", self.shadow_offset_y)
+        shadow_layout.addRow(tr("Offset Y:"), self.shadow_offset_y)
 
         layout.addWidget(shadow_group)
 
         layout.addStretch()
 
-        self.tab_widget.addTab(widget, "Effects")
+        self.tab_widget.addTab(widget, tr("Effects"))
     def create_preview_panel(self, parent):
         """Create the preview panel"""
         preview_widget = QWidget()
         preview_layout = QVBoxLayout(preview_widget)
 
         # Preview title
-        preview_title = QLabel("Live Preview")
+        preview_title = QLabel(tr("Live Preview"))
         preview_title.setFont(QFont("Arial", 14, QFont.Bold))
         preview_layout.addWidget(preview_title)
 
@@ -479,39 +480,39 @@ class ThemeEditor(QWidget):
         # Sample buttons
         button_layout = QHBoxLayout()
 
-        sample_btn1 = QPushButton("Sample Button 1")
-        sample_btn1.setToolTip("This is a sample button")
+        sample_btn1 = QPushButton(tr("Sample Button 1"))
+        sample_btn1.setToolTip(tr("This is a sample button"))
         button_layout.addWidget(sample_btn1)
 
-        sample_btn2 = QPushButton("Sample Button 2")
-        sample_btn2.setToolTip("Another sample button")
+        sample_btn2 = QPushButton(tr("Sample Button 2"))
+        sample_btn2.setToolTip(tr("Another sample button"))
         button_layout.addWidget(sample_btn2)
 
         preview_layout.addLayout(button_layout)
 
         # Sample input
         sample_input = QLineEdit("Sample text input")
-        sample_input.setPlaceholderText("Enter some text...")
+        sample_input.setPlaceholderText(tr("Enter some text..."))
         preview_layout.addWidget(sample_input)
 
         # Sample group
-        sample_group = QGroupBox("Sample Group")
+        sample_group = QGroupBox(tr("Sample Group"))
         group_layout = QVBoxLayout(sample_group)
 
-        group_layout.addWidget(QLabel("This is a sample group with some content"))
+        group_layout.addWidget(QLabel(tr("This is a sample group with some content")))
 
-        sample_checkbox = QCheckBox("Sample checkbox")
+        sample_checkbox = QCheckBox(tr("Sample checkbox"))
         group_layout.addWidget(sample_checkbox)
 
         sample_combo = QComboBox()
-        sample_combo.addItems(["Option 1", "Option 2", "Option 3"])
+        sample_combo.addItems([tr("Option 1"), tr("Option 2"), tr("Option 3")])
         group_layout.addWidget(sample_combo)
 
         preview_layout.addWidget(sample_group)
 
         # Sample list
         sample_list = QListWidget()
-        sample_list.addItems(["Item 1", "Item 2", "Item 3", "Item 4"])
+        sample_list.addItems([tr("Item 1"), tr("Item 2"), tr("Item 3"), tr("Item 4")])
         sample_list.setMaximumHeight(100)
         preview_layout.addWidget(sample_list)
 
@@ -716,7 +717,7 @@ class ThemeEditor(QWidget):
     def save_theme(self):
         """Save current theme"""
         if not self.current_theme_data.get("name"):
-            QMessageBox.warning(self, "Error", "Please enter a theme name")
+            QMessageBox.warning(self, tr("Error"), tr("Please enter a theme name"))
             return
         # Generate theme ID
         theme_id = self.current_theme_data.get("name", "custom_theme").lower().replace(" ", "_")
@@ -724,14 +725,14 @@ class ThemeEditor(QWidget):
 
         # Save theme
         if theme_manager.create_custom_theme(self.current_theme_data):
-            QMessageBox.information(self, "Success", f"Theme '{theme_id}' saved successfully")
+            QMessageBox.information(self, tr("Success"), tr("Theme '{theme_id}' saved successfully", theme_id=theme_id))
             self.theme_saved.emit(theme_id)
         else:
-            QMessageBox.warning(self, "Error", "Failed to save theme")
+            QMessageBox.warning(self, tr("Error"), tr("Failed to save theme"))
     def apply_theme(self):
         """Apply current theme"""
         if not self.current_theme_data.get("name"):
-            QMessageBox.warning(self, "Error", "Please enter a theme name")
+            QMessageBox.warning(self, tr("Error"), tr("Please enter a theme name"))
             return
         # Generate theme ID
         theme_id = self.current_theme_data.get("name", "custom_theme").lower().replace(" ", "_")
@@ -740,33 +741,33 @@ class ThemeEditor(QWidget):
         # Save and apply
         if theme_manager.create_custom_theme(self.current_theme_data):
             if theme_manager.set_theme(theme_id):
-                QMessageBox.information(self, "Success", f"Theme '{theme_id}' applied successfully")
+                QMessageBox.information(self, tr("Success"), tr("Theme '{theme_id}' applied successfully", theme_id=theme_id))
                 self.theme_applied.emit(theme_id)
             else:
-                QMessageBox.warning(self, "Error", "Failed to apply theme")
+                QMessageBox.warning(self, tr("Error"), tr("Failed to apply theme"))
         else:
-            QMessageBox.warning(self, "Error", "Failed to save theme")
+            QMessageBox.warning(self, tr("Error"), tr("Failed to save theme"))
     def export_theme(self):
         """Export current theme"""
         if not self.current_theme_data.get("name"):
-            QMessageBox.warning(self, "Error", "Please enter a theme name")
+            QMessageBox.warning(self, tr("Error"), tr("Please enter a theme name"))
             return
         filename, _ = QFileDialog.getSaveFileName(
-            self, "Export Theme", f"{self.current_theme_data.get('name', 'theme')}.json",
-            "JSON Files (*.json)"
+            self, tr("Export Theme"), f"{self.current_theme_data.get('name', 'theme')}.json",
+            tr("JSON Files (*.json)")
         )
 
         if filename:
             try:
                 with open(filename, 'w', encoding='utf-8') as f:
                     json.dump(self.current_theme_data, f, indent=2, ensure_ascii=False)
-                QMessageBox.information(self, "Success", f"Theme exported to {filename}")
+                QMessageBox.information(self, tr("Success"), tr("Theme exported to {filename}", filename=filename))
             except Exception as e:
-                QMessageBox.warning(self, "Error", f"Failed to export theme: {e}")
+                QMessageBox.warning(self, tr("Error"), tr("Failed to export theme: {e}", e=e))
     def import_theme(self):
         """Import theme from file"""
         filename, _ = QFileDialog.getOpenFileName(
-            self, "Import Theme", "", "JSON Files (*.json)"
+            self, tr("Import Theme"), "", tr("JSON Files (*.json)")
         )
 
         if filename:
@@ -777,9 +778,9 @@ class ThemeEditor(QWidget):
                 self.populate_editor()
                 self.schedule_preview_update()
 
-                QMessageBox.information(self, "Success", "Theme imported successfully")
+                QMessageBox.information(self, tr("Success"), tr("Theme imported successfully"))
             except Exception as e:
-                QMessageBox.warning(self, "Error", f"Failed to import theme: {e}")
+                QMessageBox.warning(self, tr("Error"), tr("Failed to import theme: {e}", e=e))
     def on_theme_changed(self, theme_id: str):
         """Handle theme changes from manager"""
         if theme_id != "preview":

@@ -2,7 +2,7 @@
     "id": "themes",
     "name": "Custom Themes",
     "description": "Gestión avanzada de temas con editor visual, selector intuitivo y soporte para temas personalizados. Integrado con el sistema de temas consolidado del navegador.",
-    "version": "2.0.1",
+    "version": "2.0.2",
     "author": "Katphi Team",
     "category": "customization",
     "tags": ["themes", "customization", "ui", "design", "visual", "colors"],

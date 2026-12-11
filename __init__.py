@@ -27,5 +27,5 @@ __all__ = [
     'THEME_PLUGIN_AVAILABLE'
 ]
 
-__version__ = '2.0.0'
+__version__ = '2.0.2'
 __author__ = 'Katphi Team'

@@ -3,6 +3,7 @@
 Theme Selector Panel — panel de selección de temas (rediseño minimalista).
 """
 
+from themes_i18n import tr
 import json
 from pathlib import Path
 
@@ -95,13 +96,13 @@ class ThemeRow(QWidget):
                 dot = QLabel()
                 dot.setFixedSize(self._DOT_SIZE, self._DOT_SIZE)
                 dot.setStyleSheet(
-                    f"background:{colors[key]}; border-radius:{self._DOT_SIZE//2}px;"
-                    f" border:1px solid rgba(128,128,128,0.3);"
+                    f"QWidget {{ background:{colors[key]}; border-radius:{self._DOT_SIZE//2}px;"
+                    f" border:1px solid rgba(128,128,128,0.3); }}"
                 )
                 lay.addWidget(dot, 0)
 
         # Badge "activo"
-        self._badge = QLabel("activo")
+        self._badge = QLabel(tr("activo"))
         self._badge.setFont(QFont("Segoe UI", 8))
         self._badge.setFixedWidth(38)
         self._badge.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
@@ -138,13 +139,13 @@ class ThemeRow(QWidget):
             }}
         """)
         self._dot.setStyleSheet(
-            f"background:{dot_bg}; border-radius:4px;"
-            f" border:{'none' if self.is_active else f'1px solid {secondary}'};"
+            f"QWidget {{ background:{dot_bg}; border-radius:4px;"
+            f" border:{'none' if self.is_active else f'1px solid {secondary}'}; }}"
         )
         self._name_lbl.setStyleSheet(
-            f"color:{name_color}; font-weight:{'600' if self.is_active else '400'}; background:transparent;"
+            f"QWidget {{ color:{name_color}; font-weight:{'600' if self.is_active else '400'}; background:transparent; }}"
         )
-        self._badge.setStyleSheet(f"color:{badge_color}; background:transparent;")
+        self._badge.setStyleSheet(f"QWidget {{ color:{badge_color}; background:transparent; }}")
 
     def set_active(self, active: bool):
         self.is_active = active
@@ -167,7 +168,7 @@ class _SectionLabel(QLabel):
 
     def apply_colors(self, colors: dict):
         color = _c(colors, "secondary", fallback="#666")
-        self.setStyleSheet(f"color:{color}; letter-spacing:1px; background:transparent;")
+        self.setStyleSheet(f"QWidget {{ color:{color}; letter-spacing:1px; background:transparent; }}")
 
 
 # ── Botón de acción pequeño ───────────────────────────────────────────────────
@@ -271,9 +272,9 @@ class ThemeSelectorPanel(QWidget):
         bar_lay.setContentsMargins(8, 6, 8, 6)
         bar_lay.setSpacing(6)
 
-        self._btn_import  = _ActionBtn("Importar", "download")
-        self._btn_export  = _ActionBtn("Exportar", "upload")
-        self._btn_refresh = _ActionBtn("Actualizar", "refresh")
+        self._btn_import  = _ActionBtn(tr("Importar"), "download")
+        self._btn_export  = _ActionBtn(tr("Exportar"), "upload")
+        self._btn_refresh = _ActionBtn(tr("Actualizar"), "refresh")
 
         self._btn_import.clicked.connect(self._import_theme)
         self._btn_export.clicked.connect(self._export_current_theme)
@@ -343,7 +344,7 @@ class ThemeSelectorPanel(QWidget):
         try:
             self.theme_engine.apply_theme(theme_id)
         except Exception as e:
-            QMessageBox.critical(self, "Error", f"No se pudo aplicar el tema:\n{e}")
+            QMessageBox.critical(self, tr("Error"), tr("No se pudo aplicar el tema:\n{e}", e=e))
 
     # ── señal de cambio de tema ───────────────────────────────────────────────
 
@@ -367,9 +368,9 @@ class ThemeSelectorPanel(QWidget):
 
         self.setStyleSheet(f"QWidget {{ background:{bg}; }}")
         self._active_label.setStyleSheet(
-            f"color:{secondary}; background:{bg}; font-size:8pt;"
+            f"QWidget {{ color:{secondary}; background:{bg}; font-size:8pt; }}"
         )
-        self._divider.setStyleSheet(f"color:{border}; background:{border};")
+        self._divider.setStyleSheet(f"QWidget {{ color:{border}; background:{border}; }}")
         self._divider.setFixedHeight(1)
         self._bar_frame.setStyleSheet(
             f"QFrame {{ background:{bg}; border-top:1px solid {border}; }}"
@@ -386,14 +387,14 @@ class ThemeSelectorPanel(QWidget):
             return
         tdata = self.theme_engine.get_theme_data(theme_id)
         name  = tdata.get("name", theme_id) if tdata else theme_id
-        self._active_label.setText(f"Tema activo  ·  {name}")
+        self._active_label.setText(tr("Tema activo  ·  {name}", name=name))
 
     # ── importar / exportar ───────────────────────────────────────────────────
 
     def _import_theme(self):
         if not self.theme_engine:
             return
-        path, _ = QFileDialog.getOpenFileName(self, "Importar tema", "", "JSON (*.json)")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Importar tema"), "", tr("JSON (*.json)"))
         if not path:
             return
         try:
@@ -403,9 +404,9 @@ class ThemeSelectorPanel(QWidget):
             if self.theme_engine.create_custom_theme(tid, data, save_to_file=True):
                 self._load_themes()
             else:
-                QMessageBox.warning(self, "Error", "Archivo de tema no válido.")
+                QMessageBox.warning(self, tr("Error"), tr("Archivo de tema no válido."))
         except Exception as e:
-            QMessageBox.critical(self, "Error", str(e))
+            QMessageBox.critical(self, tr("Error"), str(e))
 
     def _export_current_theme(self):
         if not self.theme_engine:
@@ -413,7 +414,7 @@ class ThemeSelectorPanel(QWidget):
         tid   = self.theme_engine.get_current_theme()
         tdata = self.theme_engine.get_theme_data(tid)
         path, _ = QFileDialog.getSaveFileName(
-            self, "Exportar tema", f"{tid}_theme.json", "JSON (*.json)"
+            self, tr("Exportar tema"), f"{tid}_theme.json", tr("JSON (*.json)")
         )
         if not path:
             return
@@ -421,7 +422,7 @@ class ThemeSelectorPanel(QWidget):
             with open(path, "w", encoding="utf-8") as f:
                 json.dump(tdata, f, indent=2, ensure_ascii=False)
         except Exception as e:
-            QMessageBox.critical(self, "Error", str(e))
+            QMessageBox.critical(self, tr("Error"), str(e))
 
     def _open_theme_editor(self):
         if self.browser and hasattr(self.browser, "open_themes_editor_tab"):

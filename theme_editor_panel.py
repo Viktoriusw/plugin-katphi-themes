@@ -3,6 +3,7 @@
 Theme Editor Panel — editor visual de temas (rediseño minimalista).
 """
 
+from themes_i18n import tr
 import copy
 
 from PySide6.QtWidgets import (
@@ -133,20 +134,20 @@ class ColorPickerRow(QWidget):
     def _refresh_swatch(self):
         radius = self._SWATCH // 2
         self._swatch.setStyleSheet(
-            f"background:{self._color}; border-radius:{radius}px;"
-            f" border:1px solid rgba(128,128,128,0.4);"
+            f"QWidget {{ background:{self._color}; border-radius:{radius}px;"
+            f" border:1px solid rgba(128,128,128,0.4); }}"
         )
 
     def apply_colors(self, colors: dict):
         bg  = _c(colors, "background", "surface", fallback="#1e1f22")
         txt = _c(colors, "secondary",              fallback="#9aa0a6")
         bdr = _c(colors, "border",                 fallback="#3a3d41")
-        self.setStyleSheet(f"background:{bg};")
-        self._lbl.setStyleSheet(f"color:{txt}; background:transparent;")
+        self.setStyleSheet(f"QWidget {{ background:{bg}; }}")
+        self._lbl.setStyleSheet(f"QWidget {{ color:{txt}; background:transparent; }}")
         self._hex.setStyleSheet(
-            f"background:{_c(colors,'surface','background',fallback='#2b2d30')};"
+            f"QWidget {{ background:{_c(colors,'surface','background',fallback='#2b2d30')};"
             f" color:{_c(colors,'primary',fallback='#e8eaed')};"
-            f" border:1px solid {bdr}; border-radius:3px; padding:0 3px;"
+            f" border:1px solid {bdr}; border-radius:3px; padding:0 3px; }}"
         )
 
     def get_color(self) -> str:
@@ -221,8 +222,8 @@ class _SectionLbl(QLabel):
 
     def apply_colors(self, colors: dict):
         self.setStyleSheet(
-            f"color:{_c(colors,'secondary',fallback='#666')};"
-            f" letter-spacing:1px; background:transparent;"
+            f"QWidget {{ color:{_c(colors,'secondary',fallback='#666')};"
+            f" letter-spacing:1px; background:transparent; }}"
         )
 
 
@@ -259,7 +260,7 @@ class ThemeEditorPanel(QWidget):
         top = QHBoxLayout()
         top.setSpacing(6)
 
-        base_lbl = QLabel("Base")
+        base_lbl = QLabel(tr("Base"))
         base_lbl.setFont(QFont("Segoe UI", 8))
         self._base_lbl = base_lbl
         top.addWidget(base_lbl)
@@ -271,7 +272,7 @@ class ThemeEditorPanel(QWidget):
         self._base_combo.currentIndexChanged.connect(self._on_base_changed)
         top.addWidget(self._base_combo, 1)
 
-        name_lbl = QLabel("Nombre")
+        name_lbl = QLabel(tr("Nombre"))
         name_lbl.setFont(QFont("Segoe UI", 8))
         self._name_lbl_hdr = name_lbl
         top.addWidget(name_lbl)
@@ -279,7 +280,7 @@ class ThemeEditorPanel(QWidget):
         self._name_input = QLineEdit()
         self._name_input.setFont(QFont("Segoe UI", 8))
         self._name_input.setFixedHeight(22)
-        self._name_input.setPlaceholderText("Mi tema")
+        self._name_input.setPlaceholderText(tr("Mi tema"))
         self._name_input.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
         top.addWidget(self._name_input, 2)
 
@@ -298,9 +299,9 @@ class ThemeEditorPanel(QWidget):
         self._tabs.setDocumentMode(True)
         root.addWidget(self._tabs, 1)
 
-        self._tabs.addTab(self._build_colors_tab(), "Colores")
-        self._tabs.addTab(self._build_fonts_tab(),  "Tipografía")
-        self._tabs.addTab(self._build_effects_tab(),"Efectos")
+        self._tabs.addTab(self._build_colors_tab(), tr("Colores"))
+        self._tabs.addTab(self._build_fonts_tab(),  tr("Tipografía"))
+        self._tabs.addTab(self._build_effects_tab(),tr("Efectos"))
 
         # ── Barra de acciones ─────────────────────────────────────────────────
         bar_line = QFrame()
@@ -313,9 +314,9 @@ class ThemeEditorPanel(QWidget):
         actions.setSpacing(6)
         actions.setContentsMargins(0, 2, 0, 0)
 
-        self._btn_preview = _Btn("Vista previa", "eye")
-        self._btn_save    = _Btn("Guardar", "ide_save", primary=True)
-        self._btn_reset   = _Btn("Restablecer", "refresh")
+        self._btn_preview = _Btn(tr("Vista previa"), "eye")
+        self._btn_save    = _Btn(tr("Guardar"), "ide_save", primary=True)
+        self._btn_reset   = _Btn(tr("Restablecer"), "refresh")
 
         self._btn_preview.clicked.connect(self._preview_theme)
         self._btn_save.clicked.connect(self._save_theme)
@@ -347,46 +348,46 @@ class ThemeEditorPanel(QWidget):
 
         groups = [
             ("Principales", [
-                ("primary",    "Color de texto principal"),
-                ("secondary",  "Color de texto secundario"),
-                ("background", "Fondo general"),
-                ("surface",    "Superficie / widgets"),
+                ("primary",    tr("Color de texto principal")),
+                ("secondary",  tr("Color de texto secundario")),
+                ("background", tr("Fondo general")),
+                ("surface",    tr("Superficie / widgets")),
             ]),
-            ("Acento y estados", [
-                ("accent",   "Acento / enlaces"),
-                ("success",  "Éxito"),
-                ("warning",  "Advertencia"),
+            (tr("Acento y estados"), [
+                ("accent",   tr("Acento / enlaces")),
+                ("success",  tr("Éxito")),
+                ("warning",  tr("Advertencia")),
                 ("error",    "Error"),
             ]),
-            ("Pestañas", [
-                ("tab_background", "Fondo de pestaña"),
-                ("tab_selected",   "Pestaña activa"),
-                ("tab_hover",      "Hover de pestaña"),
+            (tr("Pestañas"), [
+                ("tab_background", tr("Fondo de pestaña")),
+                ("tab_selected",   tr("Pestaña activa")),
+                ("tab_hover",      tr("Hover de pestaña")),
             ]),
-            ("Bordes e interacción", [
-                ("border",   "Bordes"),
-                ("hover",    "Hover genérico"),
+            (tr("Bordes e interacción"), [
+                ("border",   tr("Bordes")),
+                ("hover",    tr("Hover genérico")),
                 ("selected", "Seleccionado"),
             ]),
-            ("Barra lateral (iconos)", [
-                ("icon_color",             "Color de iconos"),
-                ("icon_button_background", "Fondo de botón"),
-                ("icon_button_hover",      "Hover de botón"),
-                ("glow_accent",            "Color de resplandor"),
+            (tr("Barra lateral (iconos)"), [
+                ("icon_color",             tr("Color de iconos")),
+                ("icon_button_background", tr("Fondo de botón")),
+                ("icon_button_hover",      tr("Hover de botón")),
+                ("glow_accent",            tr("Color de resplandor")),
             ]),
-            ("Barra de navegación", [
-                ("navbar_button_background", "Fondo de botones"),
-                ("navbar_button_hover",      "Hover de botones"),
-                ("navbar_button_pressed",    "Pulsado de botones"),
-                ("navbar_button_text",       "Color de texto/icono"),
-                ("toolbar_background",       "Fondo de barra"),
-                ("toolbar_border",           "Borde inferior"),
+            (tr("Barra de navegación"), [
+                ("navbar_button_background", tr("Fondo de botones")),
+                ("navbar_button_hover",      tr("Hover de botones")),
+                ("navbar_button_pressed",    tr("Pulsado de botones")),
+                ("navbar_button_text",       tr("Color de texto/icono")),
+                ("toolbar_background",       tr("Fondo de barra")),
+                ("toolbar_border",           tr("Borde inferior")),
             ]),
-            ("Barra de URL", [
-                ("url_bar_background",   "Fondo"),
-                ("url_bar_text",         "Color de texto"),
-                ("url_bar_border",       "Borde"),
-                ("url_bar_placeholder",  "Texto placeholder"),
+            (tr("Barra de URL"), [
+                ("url_bar_background",   tr("Fondo")),
+                ("url_bar_text",         tr("Color de texto")),
+                ("url_bar_border",       tr("Borde")),
+                ("url_bar_placeholder",  tr("Texto placeholder")),
             ]),
         ]
 
@@ -430,11 +431,11 @@ class ThemeEditorPanel(QWidget):
             lay.addWidget(inp, r, 1)
             setattr(self, attr, inp)
 
-        _row(0, "Familia tipográfica", "_font_family", "Segoe UI, Arial, sans-serif")
-        _row(1, "Tamaño pequeño",      "_font_sm",      "9pt")
-        _row(2, "Tamaño normal",       "_font_md",      "10pt")
-        _row(3, "Tamaño grande",       "_font_lg",      "12pt")
-        _row(4, "Tamaño título",       "_font_xl",      "14pt")
+        _row(0, tr("Familia tipográfica"), "_font_family", "Segoe UI, Arial, sans-serif")
+        _row(1, tr("Tamaño pequeño"),      "_font_sm",      "9pt")
+        _row(2, tr("Tamaño normal"),       "_font_md",      "10pt")
+        _row(3, tr("Tamaño grande"),       "_font_lg",      "12pt")
+        _row(4, tr("Tamaño título"),       "_font_xl",      "14pt")
 
         lay.setRowStretch(5, 1)
         return w
@@ -461,12 +462,12 @@ class ThemeEditorPanel(QWidget):
             lay.addWidget(spin, r, 1)
             setattr(self, attr, spin)
 
-        _spin_row(0, "Resplandor en hover (0 = desactivado, 1–100)", "_spin_glow",  0, 100, 0)
-        _spin_row(1, "Brillo extra en hover (0–100)",                 "_spin_light", 0, 100, 0)
+        _spin_row(0, tr("Resplandor en hover (0 = desactivado, 1–100)"), "_spin_glow",  0, 100, 0)
+        _spin_row(1, tr("Brillo extra en hover (0–100)"),                 "_spin_light", 0, 100, 0)
 
         info = QLabel(
-            "El resplandor añade un borde de color en botones al pasar el ratón.\n"
-            "El brillo mezcla el color de fondo con blanco en estados hover."
+            tr("El resplandor añade un borde de color en botones al pasar el ratón.\n"
+            "El brillo mezcla el color de fondo con blanco en estados hover.")
         )
         info.setFont(QFont("Segoe UI", 7))
         info.setWordWrap(True)
@@ -593,14 +594,14 @@ class ThemeEditorPanel(QWidget):
             self.theme_engine.create_custom_theme("__preview__", data, save_to_file=False)
             self.theme_engine.apply_theme("__preview__")
         except Exception as e:
-            QMessageBox.critical(self, "Error", str(e))
+            QMessageBox.critical(self, tr("Error"), str(e))
 
     def _save_theme(self):
         if not self.theme_engine:
             return
         name = self._name_input.text().strip()
         if not name:
-            QMessageBox.warning(self, "Nombre requerido", "Escribe un nombre para el tema.")
+            QMessageBox.warning(self, tr("Nombre requerido"), tr("Escribe un nombre para el tema."))
             return
         data = self._collect()
         if not data:
@@ -614,11 +615,11 @@ class ThemeEditorPanel(QWidget):
                 # El tema nuevo ya puede usarse como base
                 self._populate_base_combo()
                 if self.browser and hasattr(self.browser, "statusBar"):
-                    self.browser.statusBar().showMessage(f"Tema '{name}' guardado.", 3000)
+                    self.browser.statusBar().showMessage(tr("Tema '{name}' guardado.", name=name), 3000)
             else:
-                QMessageBox.warning(self, "Error", "No se pudo guardar el tema.")
+                QMessageBox.warning(self, tr("Error"), tr("No se pudo guardar el tema."))
         except Exception as e:
-            QMessageBox.critical(self, "Error", str(e))
+            QMessageBox.critical(self, tr("Error"), str(e))
 
     def _reset_to_base(self):
         self._on_base_changed(self._base_combo.currentIndex())
@@ -644,7 +645,7 @@ class ThemeEditorPanel(QWidget):
 
         # Cabecera
         for w in (self._base_lbl, self._name_lbl_hdr):
-            w.setStyleSheet(f"color:{sec}; background:transparent;")
+            w.setStyleSheet(f"QWidget {{ color:{sec}; background:transparent; }}")
         self._base_combo.setStyleSheet(f"""
             QComboBox {{
                 background:{bg2}; color:{text}; border:1px solid {border};
@@ -664,7 +665,7 @@ class ThemeEditorPanel(QWidget):
 
         # Divisores
         for d in (self._divider, self._bar_divider):
-            d.setStyleSheet(f"background:{border};")
+            d.setStyleSheet(f"QWidget {{ background:{border}; }}")
 
         # Tabs
         self._tabs.setStyleSheet(f"""
@@ -697,7 +698,7 @@ class ThemeEditorPanel(QWidget):
 
         # Efectos info
         if hasattr(self, "_effects_info"):
-            self._effects_info.setStyleSheet(f"color:{sec}; background:transparent;")
+            self._effects_info.setStyleSheet(f"QWidget {{ color:{sec}; background:transparent; }}")
 
         # SpinBoxes
         for attr in ("_spin_glow", "_spin_light"):

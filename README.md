@@ -5,7 +5,7 @@ Plugin gratuito para el navegador [Katphi](https://katphi.com).
 | | |
 |---|---|
 | Identificador | `themes` |
-| Versión | 2.0.1 |
+| Versión | 2.0.2 |
 | Tipo | Gratuito (incluido en el navegador) |
 | Navegador mínimo | 1.0.0 |
 
