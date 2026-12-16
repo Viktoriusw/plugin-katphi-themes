@@ -27,3 +27,9 @@ Gestión avanzada de temas con editor visual, selector intuitivo y soporte para 
 ## Instalación
 
 Viene incluido en el navegador (carpeta `plugins/`). No necesita cuenta ni licencia.
+
+## Licencia
+
+Código abierto con licencia [MIT](LICENSE). Forma parte de
+[Katphi Browser](https://github.com/Viktoriusw/katphi-browser): el navegador y todos sus plugins
+son de código abierto.
