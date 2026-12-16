@@ -5,10 +5,15 @@
     "version": "2.0.2",
     "author": "Katphi Team",
     "category": "customization",
-    "tags": ["themes", "customization", "ui", "design", "visual", "colors"],
+    "tags": [
+        "themes",
+        "customization",
+        "ui",
+        "design",
+        "visual",
+        "colors"
+    ],
     "price": 0,
-    "currency": "USD",
-    "billing_cycle": "free",
     "trial_days": 0,
     "features": [
         "Selector visual de temas con previsualizaciones",
@@ -29,12 +34,11 @@
     "screenshots": [],
     "min_browser_version": "1.0.0",
     "max_browser_version": "999.0.0",
-    "permissions": ["ui_modification"],
+    "permissions": [
+        "ui_modification"
+    ],
     "changelog": {
         "2.0.0": "Refactorización completa: nuevo sistema basado en PluginBase, integración con ThemeEngine consolidado, editor mejorado con tabs y vista previa en tiempo real",
         "1.0.0": "Versión inicial con temas predefinidos"
     }
 }
-
-
-
